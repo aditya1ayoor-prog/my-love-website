@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loading Love ❤️</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* HEART SHAPE */
+.heart {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    transform: rotate(-45deg);
+    background: rgba(255,255,255,0.2);
+    border: 3px solid white;
+    overflow: hidden;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: inherit;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -60px;
+    left: 0;
+}
+
+.heart::after {
+    left: 60px;
+    top: 0;
+}
+
+/* LIQUID FILL */
+.fill {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to top, #ff0033, #ff4d6d);
+    animation: fillHeart 3s ease-in-out forwards;
+}
+
+@keyframes fillHeart {
+    0% { height: 0%; }
+    100% { height: 130%; }
+}
+
+/* Glow effect */
+.glow {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(255, 77, 109, 0.3);
+    filter: blur(20px);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.3); opacity: 0.2; }
+}
+
+.text {
+    position: absolute;
+    top: 65%;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader-container">
+    <div class="glow"></div>
+
+    <div class="heart">
+        <div class="fill"></div>
+    </div>
+
+    <div class="text">Loading love… ❤️</div>
+</div>
+
+<script>
+const nextPage = localStorage.getItem("nextPage") || "index.html";
+
+// redirect when animation finishes
+setTimeout(() => {
+    window.location.href = nextPage;
+}, 3200);
+</script>
+
+</body>
+</html>

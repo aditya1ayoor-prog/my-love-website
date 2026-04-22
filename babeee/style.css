@@ -1,0 +1,217 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    color: white;
+}
+
+/* Music button */
+.music-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    border-radius: 50%;
+    padding: 10px;
+    border: none;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.big-title {
+    font-size: 3rem;
+}
+
+.btn, .action-btn {
+    padding: 14px 22px;
+    margin: 12px;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: #ff4d6d;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* HOVER POP EFFECT */
+.btn:hover, .action-btn:hover {
+    transform: scale(1.2) rotate(3deg);
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.6);
+}
+
+/* CLICK PRESS EFFECT */
+.btn:active, .action-btn:active {
+    transform: scale(0.9);
+}
+/* Gallery */
+.gallery img {
+    width: 150px;
+    border-radius: 20px;
+    margin: 10px;
+}
+
+/* Loader */
+.loader-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Rabbit */
+.rabbit {
+    font-size: 60px;
+    animation: bounce 1s infinite;
+}
+
+.carrot {
+    font-size: 30px;
+    animation: eat 1s infinite alternate;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-20px); }
+}
+
+@keyframes eat {
+    to { transform: rotate(20deg); }
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: 0;
+    animation: floatUp 5s linear;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width:600px) {
+    .gallery img { width: 100px; }
+}
+
+@keyframes pop {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* SHAKE EFFECT */
+.shake {
+    animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(3deg); }
+    50% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* EXPLOSION PARTICLES */
+.particle {
+    position: fixed;
+    font-size: 20px;
+    animation: explode 1s forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(1) translate(0,0); opacity: 1; }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(2);
+        opacity: 0;
+    }
+}
+
+.action-btn:active {
+    transform: scale(0.9);
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 80%;
+    max-width: 300px;
+    position: relative;
+}
+
+.popup-box input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 80%;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 320px;
+    position: relative;
+}
+
+.popup-box input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+}

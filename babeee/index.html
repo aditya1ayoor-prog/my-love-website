@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Babe ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mp3">
+</audio>
+
+<button onclick="toggleMusic()" class="music-btn" id="musicBtn">🔇</button>
+
+<div class="hero">
+    <h1 class="big-title">Hey Baby ❤️</h1>
+    <p>Scroll down… I made something for you 🥺</p>
+
+    <button class="action-btn" onclick="revealLove()">Tap me 💕</button>
+    <div id="secretMsg" class="secret"></div>
+</div>
+
+<div class="scroll-section">
+    <h2>For You… Always 💌</h2>
+
+    <p>I don’t even know where to start… but everything here is for you.</p>
+    <p>You’re my happiness, my peace, my favorite person.</p>
+    <p>No matter the distance… it’s always you ❤️</p>
+
+    <div class="nav-buttons">
+        <button class="action-btn" onclick="goTo('gallery.html')">Your Pics 📸</button>
+        <button class="action-btn" onclick="goTo('notes.html')">Love Notes 💌</button>
+        <button class="action-btn" onclick="goTo('chat.html')">Our Chats 💬</button>
+        <button class="action-btn" onclick="spamHearts()">Spam Love ❤️</button>
+        <button class="action-btn" onclick="goTo('timeline.html')">Our Story 💖</button>
+    </div>
+</div>
+
+<div style="margin-top:40px;">
+    <p>Hold this… something will happen 🥺</p>
+    <button class="action-btn" id="holdBtn">Hold Me 💖</button>
+    <p id="holdMessage"></p>
+</div>
+
+<div style="margin-top:50px; text-align:center;">
+    <p>Tap this… something is hidden 👀</p>
+    <button class="action-btn" onclick="unlockMessage()" id="secretBtn">
+        Tap me 💖
+    </button>
+    <p id="secretText"></p>
+</div>
+
+<!-- ✅ ONLY ONE POPUP -->
+<div id="popup" class="popup" style="display:none;">
+    <div class="popup-box">
+        <span class="close-btn" onclick="fakeClose()">✖</span>
+
+        <h2>huh… you think it was that easy? 😏</h2>
+        <p>Enter the password to get a secret message from me 💖</p>
+
+        <input type="text" id="passwordInput" placeholder="Enter password...">
+
+        <br><br>
+
+        <button class="action-btn" onclick="checkPassword()">Unlock 💖</button>
+
+        <p id="popupText"></p>
+    </div>
+</div>
+
+<!-- ✅ SECOND POPUP -->
+<div id="popup2" class="popup" style="display:none;">
+    <div class="popup-box">
+        <h2>NAUH 😭</h2>
+        <p>It ain’t that easy to close hehe 😏💀</p>
+        <button class="action-btn" onclick="closeSecond()">ok fine 😭</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function revealLove() {
+    let msg = document.getElementById("secretMsg");
+    msg.style.display = "block";
+    msg.innerText = "I love you more than anything babe 🥺❤️";
+}
+
+function spamHearts() {
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>

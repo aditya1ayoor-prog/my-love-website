@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Chats 💬</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+
+.msg {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 15px;
+    max-width: 70%;
+}
+
+.me {
+    background: #ff4d6d;
+    align-self: flex-end;
+}
+
+.her {
+    background: white;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3">
+</audio>
+<button onclick="toggleMusic()" class="music-btn">🎵</button>
+
+<h1>Our Chats 💕</h1>
+
+<div id="chat" class="chat-container"></div>
+
+<button class="btn" onclick="startChat()">Replay 💬</button>
+<button class="btn" onclick="goTo('index.html')">Back ❤️</button>
+
+<script src="script.js"></script>
+
+<script>
+const messages = [
+    { text: "Hey baby ❤️", type: "me" },
+    { text: "Hii 🥺💕", type: "her" },
+    { text: "Miss me?", type: "me" },
+    { text: "Always 😤❤️", type: "her" },
+    { text: "I love you", type: "me" },
+    { text: "I love you more ❤️", type: "her" }
+];
+
+function startChat() {
+    let chat = document.getElementById("chat");
+    chat.innerHTML = "";
+
+    messages.forEach((m, i) => {
+        setTimeout(() => {
+            let div = document.createElement("div");
+            div.className = "msg " + m.type;
+            div.innerText = m.text;
+            chat.appendChild(div);
+        }, i * 1000);
+    });
+}
+
+startChat();
+</script>
+
+</body>
+</html>

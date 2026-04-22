@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Notes ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mp3">
+</audio>
+
+<button onclick="toggleMusic()" class="music-btn" id="musicBtn">🔇</button>
+<h1>Open When… 💌</h1>
+
+<button class="btn" onclick="showMsg(1)">You miss me 🥺</button>
+<button class="btn" onclick="showMsg(2)">You’re sad 😢</button>
+<button class="btn" onclick="showMsg(3)">You need love ❤️</button>
+
+<p id="msg"></p>
+
+<button class="btn" onclick="goTo('index.html')">Back 💕</button>
+
+<script src="script.js"></script>
+</body>
+</html>

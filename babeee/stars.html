@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 🌌</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* ⭐ background stars */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* 💖 formed name stars */
+.name-star {
+    position: absolute;
+    background: #ff4d6d;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff4d6d;
+}
+
+/* message */
+.message {
+    position: absolute;
+    bottom: 40px;
+    width: 100%;
+    font-size: 1.3rem;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3">
+</audio>
+
+<button onclick="toggleMusic()" class="music-btn">🎵</button>
+
+<div class="message">
+    Even the stars spell your name ✨❤️
+    <br><br>
+    <button class="btn" onclick="goTo('index.html')">Back 💖</button>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+// ⭐ CREATE MOVING STARS
+let stars = [];
+
+for (let i = 0; i < 120; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+
+    let size = Math.random() * 3 + "px";
+    star.style.width = size;
+    star.style.height = size;
+
+    star.x = Math.random() * window.innerWidth;
+    star.y = Math.random() * window.innerHeight;
+
+    star.style.left = star.x + "px";
+    star.style.top = star.y + "px";
+
+    document.body.appendChild(star);
+    stars.push(star);
+}
+
+// 🌌 FLOATING ANIMATION
+setInterval(() => {
+    stars.forEach(star => {
+        star.x += (Math.random() - 0.5) * 1.5;
+        star.y += (Math.random() - 0.5) * 1.5;
+
+        star.style.left = star.x + "px";
+        star.style.top = star.y + "px";
+    });
+}, 50);
+
+
+// 💖 CHANGE HER NAME HERE
+const name = "JESSICA";  // <<< CHANGE THIS
+
+
+// 💫 FORM NAME WITH STARS
+function formName() {
+
+    let startX = window.innerWidth / 2 - (name.length * 20);
+    let y = window.innerHeight / 2;
+
+    for (let i = 0; i < name.length; i++) {
+
+        let star = stars[i]; // take existing stars
+
+        star.classList.remove("star");
+        star.classList.add("name-star");
+
+        star.style.transition = "1.5s ease";
+
+        star.style.left = (startX + i * 40) + "px";
+        star.style.top = y + "px";
+
+        star.style.width = "8px";
+        star.style.height = "8px";
+    }
+}
+
+// ⏳ DELAY FOR EFFECT
+setTimeout(formName, 2000);
+
+</script>
+
+</body>
+</html>

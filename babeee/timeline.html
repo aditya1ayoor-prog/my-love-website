@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Story 💖</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 30px 0;
+    border-radius: 20px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.8s;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    padding-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3">
+</audio>
+<button onclick="toggleMusic()" class="music-btn">🎵</button>
+
+<h1>Our Story 💖</h1>
+<div style="text-align:center; margin-bottom:20px;">
+    <button class="action-btn" onclick="goTo('index.html')">
+        ⬅ Back Home 💖
+    </button>
+</div>
+<div class="timeline">
+
+    <div class="card">
+        <h2>The Day We Met 🥺</h2>
+        <p>That random moment… turned into everything.</p>
+    </div>
+
+    <div class="card">
+        <img src="images/pic1.jpg">
+        <p>This is when I realized… you’re different ❤️</p>
+    </div>
+
+    <div class="card">
+        <h2>Our Late Night Talks 🌙</h2>
+        <p>Those conversations I never wanted to end…</p>
+    </div>
+
+    <div class="card">
+        <img src="images/pic2.jpg">
+        <p>You make everything feel right 💕</p>
+    </div>
+
+    <div class="card">
+        <h2>No Matter The Distance 🌍</h2>
+        <p>It’s always you. No matter what.</p>
+    </div>
+
+    <div class="card">
+        <h2>And This Is Just The Beginning 💖</h2>
+        <p>I’m not going anywhere. It’s you… always.</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// scroll animation
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            card.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
